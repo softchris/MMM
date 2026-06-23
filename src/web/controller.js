@@ -1,16 +1,12 @@
 // src/web/controller.js
 // Handles event logic and connects model and view
 
-
 import { ROOMS, fetchItem, setRoom, getRoom, fetchRooms, talkToCharacter, interrogateCharacter, fetchCharacter } from './model.js';
+import { elements, cacheElements } from './view.js';
+import { showModal, showItemModal } from './modal.js';
+import { renderCharacterGallery } from './gallery.js';
 import {
-    IDS,
-    getElementId,
     createChatMessage,
-    showModal,
-    showItemModal,
-    elements,
-    cacheElements,
     setElementText,
     setElementHTML,
     setElementSrc,
@@ -24,7 +20,7 @@ import {
     scrollToBottom,
     clearInput,
     createDivWithHTML
-} from './view.js';
+} from './dom.js';
 
 let roomIndex = getRoom();
 const detectiveSrc = "/assets/detective.png";
@@ -160,6 +156,7 @@ async function setupRooms(){
 }
 
 async function setupUI() {
+    renderCharacterGallery();
     cacheElements();
     await setupRooms();
     setupItemClick();
